@@ -1,1 +1,26 @@
 @import "tailwindcss";
+
+@layer base {
+  * { box-sizing: border-box; }
+  body { margin: 0; min-width: 320px; min-height: 100vh; font-family: Inter, ui-sans-serif, system-ui, sans-serif; }
+  button, input, textarea, select { font: inherit; }
+  button { cursor: pointer; }
+}
+
+@layer components {
+  .form-control {
+    @apply w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-slate-100 outline-none transition placeholder:text-slate-600 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/15;
+  }
+
+  .secondary-button {
+    @apply rounded-xl border border-slate-700 bg-slate-800 px-4 py-2.5 text-sm font-semibold text-slate-300 transition hover:border-slate-600 hover:text-white;
+  }
+
+  .section-label {
+    @apply text-xs font-bold uppercase tracking-[0.16em] text-slate-500;
+  }
+
+  .empty-state {
+    @apply rounded-xl border border-dashed border-slate-700 p-4 text-sm text-slate-500;
+  }
+}
