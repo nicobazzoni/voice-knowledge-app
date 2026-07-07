@@ -318,14 +318,42 @@ function NotesView({ refreshKey }) {
                 <time className="text-xs text-slate-500">{note.createdAt ? new Date(note.createdAt).toLocaleString() : ""}</time>
               </div>
               <p className="mt-4 leading-7 text-slate-300">{note.summary || note.cleanedNote}</p>
-              {note.actionItems?.length > 0 && (
+              {note.details?.length > 0 && (
                 <div className="mt-4 border-t border-slate-800 pt-4">
-                  <p className="section-label">Open actions</p>
-                  <ul className="mt-2 space-y-2 text-sm text-slate-300">
-                    {note.actionItems.filter((item) => item.status !== "done").map((item) => (
-                      <li key={item._key} className="flex gap-2"><span className="text-cyan-400">→</span><span>{item.task}{item.owner ? ` — ${item.owner}` : ""}</span></li>
+                  <p className="section-label">Details</p>
+                  <ul className="mt-2 list-disc space-y-2 pl-5 text-sm leading-6 text-slate-300">
+                    {note.details.map((detail, index) => (
+                      <li key={`${index}-${detail}`}>{detail}</li>
                     ))}
                   </ul>
+                </div>
+              )}
+              {note.actionItems?.length > 0 && (
+                <div className="mt-4 border-t border-slate-800 pt-4">
+                  <p className="section-label">Action items</p>
+                  <ul className="mt-2 space-y-2 text-sm text-slate-300">
+                    {note.actionItems.map((item) => (
+                      <li key={item._key} className="flex items-start gap-2">
+                        <span className={item.status === "done" ? "text-emerald-400" : "text-cyan-400"}>{item.status === "done" ? "✓" : "→"}</span>
+                        <span>{item.task}{item.owner ? ` — ${item.owner}` : ""}{item.dueAt ? ` · ${item.dueAt}` : ""}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              {note.uncertainties?.length > 0 && (
+                <div className="mt-4 rounded-xl border border-amber-400/20 bg-amber-400/5 p-4">
+                  <p className="section-label text-amber-300">Needs confirmation</p>
+                  <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-amber-100/75">
+                    {note.uncertainties.map((item, index) => (
+                      <li key={`${index}-${item}`}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              {note.tags?.length > 0 && (
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {note.tags.map((tag) => <Badge key={tag}>#{tag}</Badge>)}
                 </div>
               )}
             </article>
